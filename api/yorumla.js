@@ -21,9 +21,10 @@ Kullanıcının sorusu: "${question}"
 ${cardList}
 
 Lütfen bu açılımı Türkçe olarak yorumla:
-1. Önce her bir kartın (düz veya ters gelmesine dikkat ederek) bu sorudaki anlamını kısaca açıkla.
-2. Ardından tüm kartları bir bütün olarak birleştirip soruya net, yol gösterici ve derin bir genel yorum yap.
-Akıcı, anlaşılır ve sıcak bir dil kullan.`;
+1. Her bir kart için (düz veya ters gelmesine dikkat ederek) o kartın bu sorudaki anlamını ve enerjisini kısaca açıkla. Başlık olarak doğrudan "1. Kart: Kart Adı (Düz/Ters)" şeklinde yaz.
+2. Ardından tüm kartları bir bütün olarak birleştirip "Genel Yorum: Önümüzdeki Dönem Sana Ne Fısıldıyor?" başlığı altında soruya net, yol gösterici ve derin bir yorum yap.
+NOT: Yanıtında kesinlikle #, ##, ###, veya yıldız işaretleri (**, *) kullanma. Doğrudan temiz metin halinde yaz. Önemli vurguları cümle akışıyla doğal yap.`;
+
 
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
