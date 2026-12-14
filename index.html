@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anes Tarot — 78 Kartlık Mistik Açılım</title>
+  <style>
+    :root {
+      --bg: #0b0816;
+      --bg-2: #16102b;
+      --card-bg: #1e1538;
+      --gold: #e5c17b;
+      --gold-dim: #9e7f43;
+      --text: #f4efe6;
+      --muted: #b7adc9;
+      --accent: #7c4dff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1f143a 0%, var(--bg) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+      line-height: 1.6;
+    }
+    .container { max-width: 1050px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    header p { color: var(--muted); font-size: 0.98rem; }
+
+    .panel {
+      background: rgba(25, 18, 48, 0.85);
+      border: 1px solid rgba(229, 193, 123, 0.25);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 24px;
+    }
+    .hidden { display: none !important; }
+
+    /* Soru Ekranı */
+    .question-box { max-width: 620px; margin: 20px auto; text-align: center; }
+    .question-box label {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .question-box textarea {
+      width: 100%;
+      min-height: 110px;
+      background: #100b21;
+      border: 1px solid rgba(229, 193, 123, 0.35);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 14px 16px;
+      font-size: 1rem;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 18px;
+    }
+    .question-box textarea:focus { border-color: var(--gold); }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #c99b49, #e5c17b);
+      color: #160e29;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    /* Seçim Bilgisi */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(229, 193, 123, 0.18);
+    }
+    .status-bar .q-display { color: var(--muted); font-size: 0.95rem; }
+    .status-bar .q-display strong { color: var(--text); }
+    .counter {
+      background: rgba(229, 193, 123, 0.12);
+      border: 1px solid rgba(229, 193, 123, 0.35);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Açılan Kartlar Vitrini */
+    .selected-tray {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      min-height: 40px;
+      margin-bottom: 22px;
+    }
+    .revealed-card {
+      width: 128px;
+      background: linear-gradient(160deg, #2a1d4f, #150e2b);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      animation: flipIn 0.45s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    }
+    .revealed-card .card-num { font-size: 0.72rem; color: var(--gold-dim); margin-bottom: 4px; }
+    .revealed-card .card-symbol {
+      font-size: 2rem;
+      margin: 6px 0;
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+    .revealed-card.reversed .card-symbol { transform: rotate(180deg); }
+    .revealed-card .card-name { font-size: 0.86rem; font-weight: 700; color: var(--text); line-height: 1.25; }
+    .revealed-card .card-dir {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(229, 193, 123, 0.15);
+      color: var(--gold);
+    }
+    .revealed-card.reversed .card-dir {
+      background: rgba(255, 107, 129, 0.18);
+      color: #ff9aa8;
+    }
+
+    @keyframes flipIn {
+      0% { transform: perspective(600px) rotateY(90deg) scale(0.9); opacity: 0; }
+      100% { transform: perspective(600px) rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    .action-row { text-align: center; margin-bottom: 24px; }
+
+    /* 78 Kartlık Deste */
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 8px;
+    }
+    .tarot-back {
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(135deg, #241747, #120b26);
+      border: 1px solid rgba(229, 193, 123, 0.4);
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.25rem;
+      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+      position: relative;
+      user-select: none;
+    }
+    .tarot-back::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed rgba(229, 193, 123, 0.25);
+      border-radius: 5px;
+    }
+    .tarot-back:hover:not(.picked) {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: 0 6px 14px rgba(229, 193, 123, 0.2);
+    }
+    .tarot-back.picked {
+      opacity: 0.18;
+      pointer-events: none;
+      transform: scale(0.92);
+    }
+
+    /* Yorum Alanı */
+    .reading-box h2 { color: var(--gold); margin-bottom: 14px; font-size: 1.4rem; }
+    .reading-content {
+      color: #eee8f5;
+      font-size: 1rem;
+      white-space: pre-wrap;
+      line-height: 1.75;
+    }
+    .loading {
+      text-align: center;
+      padding: 24px;
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+    .error-msg {
+      background: rgba(255, 82, 82, 0.15);
+      border: 1px solid rgba(255, 82, 82, 0.4);
+      color: #ffb3b3;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✦ Anes Tarot ✦</h1>
+      <p>78 kartlık eksiksiz deste • 1 ile 7 arasında dilediğin kadar kart seç</p>
+    </header>
+
+    <!-- ADIM 1: SORU -->
+    <section id="step-question" class="panel">
+      <div class="question-box">
+        <label for="question-input">Hangi soruyu sormak istersin?</label>
+        <textarea id="question-input" placeholder="Örn: Önümüzdeki aylarda hayatımda beni neler bekliyor?"></textarea>
+        <button id="start-btn" class="btn">Kartları Karıştır ve Seç</button>
+      </div>
+    </section>
+
+    <!-- ADIM 2: 78 KART SEÇİMİ -->
+    <section id="step-deck" class="panel hidden">
+      <div class="status-bar">
+        <div class="q-display">Soru: <strong id="shown-question"></strong></div>
+        <div class="counter" id="pick-counter">Seçilen: 0 / 7</div>
+      </div>
+
+      <div id="selected-tray" class="selected-tray"></div>
+
+      <div class="action-row">
+        <button id="interpret-btn" class="btn" disabled>Kartları Yorumla</button>
+      </div>
+
+      <div id="deck-grid" class="deck-grid"></div>
+    </section>
+
+    <!-- ADIM 3: YORUM -->
+    <section id="step-result" class="panel hidden">
+      <div class="reading-box">
+        <h2>✦ Kartların Yorumu</h2>
+        <div id="loading-indicator" class="loading hidden">Kartların enerjisi okunuyor, lütfen bekle...</div>
+        <div id="error-box" class="error-msg hidden"></div>
+        <div id="reading-content" class="reading-content"></div>
+      </div>
+      <div class="action-row" style="margin-top: 26px; margin-bottom: 0;">
+        <button id="reset-btn" class="btn btn-secondary">Başka bir açılım yap</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const MAJOR_ARCANA = [
+      "0 - Deli", "I - Büyücü", "II - Azize", "III - İmparatoriçe", "IV - İmparator",
+      "V - Aziz", "VI - Aşıklar", "VII - Savaş Arabası", "VIII - Güç", "IX - Ermiş",
+      "X - Kader Çarkı", "XI - Adalet", "XII - Asılan Adam", "XIII - Ölüm", "XIV - Denge",
+      "XV - Şeytan", "XVI - Yıkılan Kule", "XVII - Yıldız", "XVIII - Ay", "XIX - Güneş",
+      "XX - Mahkeme", "XXI - Dünya"
+    ];
+
+    const SUITS = [
+      { name: "Asalar", symbol: "🔥" },
+      { name: "Kupalar", symbol: "🏆" },
+      { name: "Kılıçlar", symbol: "⚔️" },
+      { name: "Tılsımlar", symbol: "🪙" }
+    ];
+
+    const RANKS = [
+      "Ası", "İkilisi", "Üçlüsü", "Dörtlüsü", "Beşlisi", "Altılısı", "Yedilisi",
+      "Sekizlisi", "Dokuzlusu", "Onlusu", "Prensi", "Şövalyesi", "Kraliçesi", "Kralı"
+    ];
+
+    function buildFullDeck() {
+      const deck = [];
+      MAJOR_ARCANA.forEach((name) => deck.push({ name, symbol: "✨" }));
+      SUITS.forEach((suit) => {
+        RANKS.forEach((rank) => {
+          deck.push({ name: `${suit.name} ${rank}`, symbol: suit.symbol });
+        });
+      });
+      return deck;
+    }
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let currentQuestion = "";
+    let shuffledDeck = [];
+    let selectedCards = [];
+    const MAX_CARDS = 7;
+
+    const stepQuestion = document.getElementById("step-question");
+    const stepDeck = document.getElementById("step-deck");
+    const stepResult = document.getElementById("step-result");
+    const questionInput = document.getElementById("question-input");
+    const shownQuestion = document.getElementById("shown-question");
+    const pickCounter = document.getElementById("pick-counter");
+    const selectedTray = document.getElementById("selected-tray");
+    const deckGrid = document.getElementById("deck-grid");
+    const startBtn = document.getElementById("start-btn");
+    const interpretBtn = document.getElementById("interpret-btn");
+    const resetBtn = document.getElementById("reset-btn");
+    const loadingIndicator = document.getElementById("loading-indicator");
+    const errorBox = document.getElementById("error-box");
+    const readingContent = document.getElementById("reading-content");
+
+    startBtn.addEventListener("click", () => {
+      const q = questionInput.value.trim();
+      if (!q) {
+        alert("Lütfen önce sormak istediğin soruyu yaz.");
+        questionInput.focus();
+        return;
+      }
+      currentQuestion = q;
+      shownQuestion.textContent = q;
+      selectedCards = [];
+      shuffledDeck = shuffle(buildFullDeck());
+      renderDeck();
+      updateUI();
+      stepQuestion.classList.add("hidden");
+      stepDeck.classList.remove("hidden");
+      stepResult.classList.add("hidden");
+    });
+
+    function renderDeck() {
+      deckGrid.innerHTML = "";
+      selectedTray.innerHTML = "";
+      shuffledDeck.forEach((card, index) => {
+        const el = document.createElement("div");
+        el.className = "tarot-back";
+        el.textContent = "✦";
+        el.title = `Kart #${index + 1}`;
+        el.addEventListener("click", () => pickCard(index, el));
+        deckGrid.appendChild(el);
+      });
+    }
+
+    function pickCard(index, cardEl) {
+      if (selectedCards.length >= MAX_CARDS || cardEl.classList.contains("picked")) return;
+      cardEl.classList.add("picked");
+      const reversed = Math.random() < 0.35;
+      const cardData = { ...shuffledDeck[index], reversed };
+      selectedCards.push(cardData);
+
+      const revEl = document.createElement("div");
+      revEl.className = `revealed-card ${reversed ? "reversed" : ""}`;
+      revEl.innerHTML = `
+        <div class="card-num">${selectedCards.length}. Kart</div>
+        <div class="card-symbol">${cardData.symbol}</div>
+        <div class="card-name">${cardData.name}</div>
+        <div class="card-dir">${reversed ? "Ters" : "Düz"}</div>
+      `;
+      selectedTray.appendChild(revEl);
+      updateUI();
+    }
+
+    function updateUI() {
+      pickCounter.textContent = `Seçilen: ${selectedCards.length} / ${MAX_CARDS}`;
+      interpretBtn.disabled = selectedCards.length === 0;
+    }
+
+    interpretBtn.addEventListener("click", async () => {
+      if (selectedCards.length === 0) return;
+      interpretBtn.disabled = true;
+      stepResult.classList.remove("hidden");
+      loadingIndicator.classList.remove("hidden");
+      errorBox.classList.add("hidden");
+      readingContent.textContent = "";
+      stepResult.scrollIntoView({ behavior: "smooth" });
+
+      try {
+        const res = await fetch("/api/yorumla", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question: currentQuestion,
+            cards: selectedCards
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Bir hata oluştu.");
+        readingContent.textContent = data.interpretation;
+      } catch (err) {
+        errorBox.textContent = "Hata: " + err.message;
+        errorBox.classList.remove("hidden");
+      } finally {
+        loadingIndicator.classList.add("hidden");
+        interpretBtn.disabled = false;
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      questionInput.value = "";
+      selectedCards = [];
+      stepResult.classList.add("hidden");
+      stepDeck.classList.add("hidden");
+      stepQuestion.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
