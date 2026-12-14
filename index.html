@@ -1,428 +1,583 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anes Tarot — 78 Kartlık Mistik Açılım</title>
-  <style>
-    :root {
-      --bg: #0b0816;
-      --bg-2: #16102b;
-      --card-bg: #1e1538;
-      --gold: #e5c17b;
-      --gold-dim: #9e7f43;
-      --text: #f4efe6;
-      --muted: #b7adc9;
-      --accent: #7c4dff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #1f143a 0%, var(--bg) 70%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 24px 16px 60px;
-      line-height: 1.6;
-    }
-    .container { max-width: 1050px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 28px; }
-    header h1 {
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
-      color: var(--gold);
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-    header p { color: var(--muted); font-size: 0.98rem; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anes Tarot — 78 Kartlık Mistik Açılım</title>
+    <!-- Mistik başlık için Cinzel Decorative, düz metinler için Inter fontu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0813;
+            --card-bg: #110e24;
+            --box-bg: rgba(21, 18, 43, 0.85);
+            --gold-primary: #f5cb5c;
+            --gold-light: #fbe69d;
+            --text-light: #e6e4f0;
+            --text-muted: #9e9aa8;
+            --border-gold: rgba(245, 203, 92, 0.3);
+            --border-subtle: rgba(158, 154, 168, 0.15);
+        }
 
-    .panel {
-      background: rgba(25, 18, 48, 0.85);
-      border: 1px solid rgba(229, 193, 123, 0.25);
-      border-radius: 18px;
-      padding: 28px 22px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-      margin-bottom: 24px;
-    }
-    .hidden { display: none !important; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    /* Soru Ekranı */
-    .question-box { max-width: 620px; margin: 20px auto; text-align: center; }
-    .question-box label {
-      display: block;
-      font-size: 1.35rem;
-      color: var(--gold);
-      margin-bottom: 14px;
-      font-weight: 600;
-    }
-    .question-box textarea {
-      width: 100%;
-      min-height: 110px;
-      background: #100b21;
-      border: 1px solid rgba(229, 193, 123, 0.35);
-      border-radius: 12px;
-      color: var(--text);
-      padding: 14px 16px;
-      font-size: 1rem;
-      resize: vertical;
-      outline: none;
-      margin-bottom: 18px;
-    }
-    .question-box textarea:focus { border-color: var(--gold); }
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 20%, #1a1538 0%, #0a0813 60%);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-    .btn {
-      display: inline-block;
-      background: linear-gradient(135deg, #c99b49, #e5c17b);
-      color: #160e29;
-      border: none;
-      border-radius: 12px;
-      padding: 13px 28px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-    .btn:hover:not(:disabled) { transform: translateY(-2px); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-secondary {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-    }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+        }
 
-    /* Seçim Bilgisi */
-    .status-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(229, 193, 123, 0.18);
-    }
-    .status-bar .q-display { color: var(--muted); font-size: 0.95rem; }
-    .status-bar .q-display strong { color: var(--text); }
-    .counter {
-      background: rgba(229, 193, 123, 0.12);
-      border: 1px solid rgba(229, 193, 123, 0.35);
-      color: var(--gold);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
+        /* İHTİŞAMLI BAŞLIK STİLİ */
+        .main-header {
+            text-align: center;
+            margin-top: 30px;
+            margin-bottom: 35px;
+        }
 
-    /* Açılan Kartlar Vitrini */
-    .selected-tray {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
-      min-height: 40px;
-      margin-bottom: 22px;
-    }
-    .revealed-card {
-      width: 128px;
-      background: linear-gradient(160deg, #2a1d4f, #150e2b);
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 12px 10px;
-      text-align: center;
-      animation: flipIn 0.45s ease;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
-    }
-    .revealed-card .card-num { font-size: 0.72rem; color: var(--gold-dim); margin-bottom: 4px; }
-    .revealed-card .card-symbol {
-      font-size: 2rem;
-      margin: 6px 0;
-      display: inline-block;
-      transition: transform 0.3s;
-    }
-    .revealed-card.reversed .card-symbol { transform: rotate(180deg); }
-    .revealed-card .card-name { font-size: 0.86rem; font-weight: 700; color: var(--text); line-height: 1.25; }
-    .revealed-card .card-dir {
-      display: inline-block;
-      margin-top: 6px;
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(229, 193, 123, 0.15);
-      color: var(--gold);
-    }
-    .revealed-card.reversed .card-dir {
-      background: rgba(255, 107, 129, 0.18);
-      color: #ff9aa8;
-    }
+        .brand-title {
+            font-family: 'Cinzel Decorative', 'Cinzel', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #fff3d1 0%, #f5cb5c 40%, #e2ab24 70%, #ffdf85 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 25px rgba(245, 203, 92, 0.35);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
 
-    @keyframes flipIn {
-      0% { transform: perspective(600px) rotateY(90deg) scale(0.9); opacity: 0; }
-      100% { transform: perspective(600px) rotateY(0deg) scale(1); opacity: 1; }
-    }
+        .brand-title span {
+            font-size: 2.2rem;
+            color: var(--gold-primary);
+            text-shadow: 0 0 15px rgba(245, 203, 92, 0.6);
+            animation: pulse 3s infinite alternate;
+        }
 
-    .action-row { text-align: center; margin-bottom: 24px; }
+        .brand-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            color: #b5adc4;
+            font-weight: 500;
+        }
 
-    /* 78 Kartlık Deste */
-    .deck-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-      gap: 8px;
-    }
-    .tarot-back {
-      aspect-ratio: 2 / 3;
-      background: linear-gradient(135deg, #241747, #120b26);
-      border: 1px solid rgba(229, 193, 123, 0.4);
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 1.25rem;
-      transition: transform 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
-      position: relative;
-      user-select: none;
-    }
-    .tarot-back::after {
-      content: '';
-      position: absolute;
-      inset: 4px;
-      border: 1px dashed rgba(229, 193, 123, 0.25);
-      border-radius: 5px;
-    }
-    .tarot-back:hover:not(.picked) {
-      transform: translateY(-5px);
-      border-color: var(--gold);
-      box-shadow: 0 6px 14px rgba(229, 193, 123, 0.2);
-    }
-    .tarot-back.picked {
-      opacity: 0.18;
-      pointer-events: none;
-      transform: scale(0.92);
-    }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
 
-    /* Yorum Alanı */
-    .reading-box h2 { color: var(--gold); margin-bottom: 14px; font-size: 1.4rem; }
-    .reading-content {
-      color: #eee8f5;
-      font-size: 1rem;
-      white-space: pre-wrap;
-      line-height: 1.75;
-    }
-    .loading {
-      text-align: center;
-      padding: 24px;
-      color: var(--gold);
-      font-size: 1.05rem;
-    }
-    .error-msg {
-      background: rgba(255, 82, 82, 0.15);
-      border: 1px solid rgba(255, 82, 82, 0.4);
-      color: #ffb3b3;
-      padding: 14px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-  </style>
+        /* KUTULAR */
+        .card-box {
+            background: var(--box-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card-box:hover {
+            border-color: var(--border-gold);
+            box-shadow: 0 12px 35px rgba(245, 203, 92, 0.08);
+        }
+
+        .box-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            text-align: center;
+            font-size: 1.35rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* DÜZ VE TEMİZ SORU ALANI */
+        .textarea-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            background: rgba(10, 8, 20, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 16px;
+            color: #ffffff;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        textarea:focus {
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 12px rgba(245, 203, 92, 0.2);
+            background: rgba(15, 12, 30, 0.85);
+        }
+
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* BUTONLAR */
+        .btn {
+            display: block;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #f5cb5c 0%, #dca41b 100%);
+            color: #0d0a1a;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 28px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(245, 203, 92, 0.25);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 203, 92, 0.4);
+            filter: brightness(1.08);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: #2e2a3d;
+            color: #6e6a7d;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        /* KART SEÇİM ALANI */
+        .selection-status {
+            text-align: center;
+            margin: 15px 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 12px;
+            margin: 25px 0;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .cards-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .cards-grid::-webkit-scrollbar-thumb {
+            background: rgba(245, 203, 92, 0.25);
+            border-radius: 4px;
+        }
+
+        .card-item {
+            aspect-ratio: 2/3.4;
+            background: linear-gradient(145deg, #181433, #110e26);
+            border: 1px solid rgba(245, 203, 92, 0.2);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-item::before {
+            content: '✦';
+            font-size: 1.3rem;
+            color: rgba(245, 203, 92, 0.4);
+        }
+
+        .card-item:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(245, 203, 92, 0.15);
+        }
+
+        .card-item.selected {
+            background: linear-gradient(145deg, #2b1f47, #1a1230);
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 15px rgba(245, 203, 92, 0.3);
+        }
+
+        .card-item.selected::before {
+            color: var(--gold-primary);
+            content: '★';
+        }
+
+        .card-item .card-index {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .card-item.selected .card-index {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* DURU VE TEMİZ YORUMLAMA ALANI */
+        .interpretation-container {
+            line-height: 1.7;
+            font-size: 1.02rem;
+            color: #dfdbe8;
+        }
+
+        .interpretation-section-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-gold);
+            padding-bottom: 10px;
+            margin-top: 25px;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .interpretation-section-title::before {
+            content: '✦';
+            font-size: 1rem;
+            color: var(--gold-primary);
+        }
+
+        .card-entry {
+            background: rgba(14, 11, 30, 0.6);
+            border-left: 3px solid var(--gold-primary);
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 20px;
+        }
+
+        .card-entry-header {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+        }
+
+        .card-entry-text {
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            color: #d8d4e2;
+        }
+
+        .card-entry-text strong {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .general-interpretation {
+            background: rgba(245, 203, 92, 0.04);
+            border: 1px solid rgba(245, 203, 92, 0.2);
+            border-radius: 12px;
+            padding: 22px;
+            margin-top: 25px;
+        }
+
+        .general-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .general-text {
+            color: #e3e0ec;
+            font-weight: 400;
+        }
+
+        .loading-text {
+            text-align: center;
+            color: var(--gold-light);
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            padding: 20px 0;
+        }
+
+        .pulse-loader {
+            width: 12px;
+            height: 12px;
+            background-color: var(--gold-primary);
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 3px;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .pulse-loader:nth-child(1) { animation-delay: -0.32s; }
+        .pulse-loader:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>✦ Anes Tarot ✦</h1>
-      <p>78 kartlık eksiksiz deste • 1 ile 7 arasında dilediğin kadar kart seç</p>
-    </header>
 
-    <!-- ADIM 1: SORU -->
-    <section id="step-question" class="panel">
-      <div class="question-box">
-        <label for="question-input">Hangi soruyu sormak istersin?</label>
-        <textarea id="question-input" placeholder="Örn: Önümüzdeki aylarda hayatımda beni neler bekliyor?"></textarea>
-        <button id="start-btn" class="btn">Kartları Karıştır ve Seç</button>
-      </div>
-    </section>
+    <div class="container">
+        <!-- İHTİŞAMLI BAŞLIK -->
+        <header class="main-header">
+            <h1 class="brand-title"><span>✦</span> Anes Tarot <span>✦</span></h1>
+            <p class="brand-subtitle">78 kartlık eksiksiz deste • 1 ile 7 arasında dilediğin kadar kart seç</p>
+        </header>
 
-    <!-- ADIM 2: 78 KART SEÇİMİ -->
-    <section id="step-deck" class="panel hidden">
-      <div class="status-bar">
-        <div class="q-display">Soru: <strong id="shown-question"></strong></div>
-        <div class="counter" id="pick-counter">Seçilen: 0 / 7</div>
-      </div>
+        <!-- SORU ALANI -->
+        <section class="card-box">
+            <h2 class="box-title">Hangi soruyu sormak istersin?</h2>
+            <div class="textarea-container">
+                <textarea id="userQuestion" placeholder="Örn: Önümüzdeki haftalarda beni ne bekliyor? İş hayatımda nasıl bir dönem başlıyor?"></textarea>
+            </div>
+            <button class="btn" id="shuffleBtn">Kartları Karıştır ve Seç</button>
+        </section>
 
-      <div id="selected-tray" class="selected-tray"></div>
+        <!-- KART SEÇİM ALANI -->
+        <section class="card-box" id="selectionBox" style="display: none;">
+            <h2 class="box-title">Kartlarını Seç</h2>
+            <div class="selection-status" id="selectionStatus">Seçilen: 0 / 7</div>
+            <div class="cards-grid" id="cardsGrid"></div>
+            <button class="btn" id="interpretBtn" style="display: none;">Kartları Yorumla</button>
+        </section>
 
-      <div class="action-row">
-        <button id="interpret-btn" class="btn" disabled>Kartları Yorumla</button>
-      </div>
+        <!-- YORUM ALANI -->
+        <section class="card-box" id="resultBox" style="display: none;">
+            <h2 class="box-title">✦ Kartların Yorumu ✦</h2>
+            <div id="interpretationContent" class="interpretation-container"></div>
+            <button class="btn" id="resetBtn" style="margin-top: 30px; display: none;">Başka Bir Açılım Yap</button>
+        </section>
+    </div>
 
-      <div id="deck-grid" class="deck-grid"></div>
-    </section>
+    <script>
+        // 78 Kartlık Klasik Deste
+        const cardNames = [
+            "Mecnun (Deli)", "Büyücü", "Azize", "İmparatoriçe", "İmparator", "Aziz", "Aşıklar", "Araba", "Güç", "Ermiş",
+            "Kader Çarkı", "Adalet", "Asılan Adam", "Ölüm", "Denge", "Şeytan", "Yıkılan Kule", "Yıldız", "Ay", "Güneş",
+            "Mahkeme", "Dünya",
+            "Asalar Ası", "Asalar İkilisi", "Asalar Üçlüsü", "Asalar Dörtlüsü", "Asalar Beşlisi", "Asalar Altılısı", "Asalar Yedilisi", "Asalar Sekizlisi", "Asalar Dokuzlusu", "Asalar Onlusu", "Asalar Prensi", "Asalar Şövalyesi", "Asalar Kraliçesi", "Asalar Kralı",
+            "Kupalar Ası", "Kupalar İkilisi", "Kupalar Üçlüsü", "Kupalar Dörtlüsü", "Kupalar Beşlisi", "Kupalar Altılısı", "Kupalar Yedilisi", "Kupalar Sekizlisi", "Kupalar Dokuzlusu", "Kupalar Onlusu", "Kupalar Prensi", "Kupalar Şövalyesi", "Kupalar Kraliçesi", "Kupalar Kralı",
+            "Kılıçlar Ası", "Kılıçlar İkilisi", "Kılıçlar Üçlüsü", "Kılıçlar Dörtlüsü", "Kılıçlar Beşlisi", "Kılıçlar Altılısı", "Kılıçlar Yedilisi", "Kılıçlar Sekizlisi", "Kılıçlar Dokuzlusu", "Kılıçlar Onlusu", "Kılıçlar Prensi", "Kılıçlar Şövalyesi", "Kılıçlar Kraliçesi", "Kılıçlar Kralı",
+            "Tılsımlar Ası", "Tılsımlar İkilisi", "Tılsımlar Üçlüsü", "Tılsımlar Dörtlüsü", "Tılsımlar Beşlisi", "Tılsımlar Altılısı", "Tılsımlar Yedilisi", "Tılsımlar Sekizlisi", "Tılsımlar Dokuzlusu", "Tılsımlar Onlusu", "Tılsımlar Prensi", "Tılsımlar Şövalyesi", "Tılsımlar Kraliçesi", "Tılsımlar Kralı"
+        ];
 
-    <!-- ADIM 3: YORUM -->
-    <section id="step-result" class="panel hidden">
-      <div class="reading-box">
-        <h2>✦ Kartların Yorumu</h2>
-        <div id="loading-indicator" class="loading hidden">Kartların enerjisi okunuyor, lütfen bekle...</div>
-        <div id="error-box" class="error-msg hidden"></div>
-        <div id="reading-content" class="reading-content"></div>
-      </div>
-      <div class="action-row" style="margin-top: 26px; margin-bottom: 0;">
-        <button id="reset-btn" class="btn btn-secondary">Başka bir açılım yap</button>
-      </div>
-    </section>
-  </div>
+        let selectedCards = [];
 
-  <script>
-    const MAJOR_ARCANA = [
-      "0 - Deli", "I - Büyücü", "II - Azize", "III - İmparatoriçe", "IV - İmparator",
-      "V - Aziz", "VI - Aşıklar", "VII - Savaş Arabası", "VIII - Güç", "IX - Ermiş",
-      "X - Kader Çarkı", "XI - Adalet", "XII - Asılan Adam", "XIII - Ölüm", "XIV - Denge",
-      "XV - Şeytan", "XVI - Yıkılan Kule", "XVII - Yıldız", "XVIII - Ay", "XIX - Güneş",
-      "XX - Mahkeme", "XXI - Dünya"
-    ];
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const selectionBox = document.getElementById('selectionBox');
+        const cardsGrid = document.getElementById('cardsGrid');
+        const selectionStatus = document.getElementById('selectionStatus');
+        const interpretBtn = document.getElementById('interpretBtn');
+        const resultBox = document.getElementById('resultBox');
+        const interpretationContent = document.getElementById('interpretationContent');
+        const resetBtn = document.getElementById('resetBtn');
+        const userQuestionInput = document.getElementById('userQuestion');
 
-    const SUITS = [
-      { name: "Asalar", symbol: "🔥" },
-      { name: "Kupalar", symbol: "🏆" },
-      { name: "Kılıçlar", symbol: "⚔️" },
-      { name: "Tılsımlar", symbol: "🪙" }
-    ];
+        shuffleBtn.addEventListener('click', () => {
+            if (!userQuestionInput.value.trim()) {
+                alert("Lütfen önce bir soru yazın!");
+                return;
+            }
+            selectedCards = [];
+            cardsGrid.innerHTML = '';
+            interpretBtn.style.display = 'none';
+            resultBox.style.display = 'none';
+            selectionBox.style.display = 'block';
+            updateSelectionStatus();
 
-    const RANKS = [
-      "Ası", "İkilisi", "Üçlüsü", "Dörtlüsü", "Beşlisi", "Altılısı", "Yedilisi",
-      "Sekizlisi", "Dokuzlusu", "Onlusu", "Prensi", "Şövalyesi", "Kraliçesi", "Kralı"
-    ];
+            // 78 kartı oluştur
+            for (let i = 0; i < 78; i++) {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'card-item';
+                cardEl.dataset.index = i;
 
-    function buildFullDeck() {
-      const deck = [];
-      MAJOR_ARCANA.forEach((name) => deck.push({ name, symbol: "✨" }));
-      SUITS.forEach((suit) => {
-        RANKS.forEach((rank) => {
-          deck.push({ name: `${suit.name} ${rank}`, symbol: suit.symbol });
+                const indexLabel = document.createElement('span');
+                indexLabel.className = 'card-index';
+                indexLabel.textContent = i + 1;
+                cardEl.appendChild(indexLabel);
+
+                cardEl.addEventListener('click', () => toggleCard(i, cardEl));
+                cardsGrid.appendChild(cardEl);
+            }
+
+            selectionBox.scrollIntoView({ behavior: 'smooth' });
         });
-      });
-      return deck;
-    }
 
-    function shuffle(array) {
-      const arr = [...array];
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-      }
-      return arr;
-    }
+        function toggleCard(index, element) {
+            const pos = selectedCards.findIndex(c => c.index === index);
+            if (pos > -1) {
+                selectedCards.splice(pos, 1);
+                element.classList.remove('selected');
+            } else {
+                if (selectedCards.length >= 7) {
+                    alert("En fazla 7 kart seçebilirsiniz.");
+                    return;
+                }
+                const reversed = Math.random() < 0.25; // %25 ters gelme şansı
+                selectedCards.push({
+                    index: index,
+                    name: cardNames[index],
+                    reversed: reversed
+                });
+                element.classList.add('selected');
+            }
+            updateSelectionStatus();
+        }
 
-    let currentQuestion = "";
-    let shuffledDeck = [];
-    let selectedCards = [];
-    const MAX_CARDS = 7;
+        function updateSelectionStatus() {
+            selectionStatus.textContent = `Seçilen: ${selectedCards.length} / 7`;
+            interpretBtn.style.display = selectedCards.length > 0 ? 'block' : 'none';
+        }
 
-    const stepQuestion = document.getElementById("step-question");
-    const stepDeck = document.getElementById("step-deck");
-    const stepResult = document.getElementById("step-result");
-    const questionInput = document.getElementById("question-input");
-    const shownQuestion = document.getElementById("shown-question");
-    const pickCounter = document.getElementById("pick-counter");
-    const selectedTray = document.getElementById("selected-tray");
-    const deckGrid = document.getElementById("deck-grid");
-    const startBtn = document.getElementById("start-btn");
-    const interpretBtn = document.getElementById("interpret-btn");
-    const resetBtn = document.getElementById("reset-btn");
-    const loadingIndicator = document.getElementById("loading-indicator");
-    const errorBox = document.getElementById("error-box");
-    const readingContent = document.getElementById("reading-content");
+        // TERTEMİZ METİN FORMATLAYICI (MARKDOWN İŞARETLERİNİ TEMİZLER)
+        function formatTarotText(text) {
+            // Ham markdown işaretlerini temizleme ve zarif HTML'e dönüştürme
+            let lines = text.split('\n');
+            let html = '';
+            let inGeneralInterpretation = false;
 
-    startBtn.addEventListener("click", () => {
-      const q = questionInput.value.trim();
-      if (!q) {
-        alert("Lütfen önce sormak istediğin soruyu yaz.");
-        questionInput.focus();
-        return;
-      }
-      currentQuestion = q;
-      shownQuestion.textContent = q;
-      selectedCards = [];
-      shuffledDeck = shuffle(buildFullDeck());
-      renderDeck();
-      updateUI();
-      stepQuestion.classList.add("hidden");
-      stepDeck.classList.remove("hidden");
-      stepResult.classList.add("hidden");
-    });
+            for (let line of lines) {
+                line = line.trim();
+                if (!line) continue;
 
-    function renderDeck() {
-      deckGrid.innerHTML = "";
-      selectedTray.innerHTML = "";
-      shuffledDeck.forEach((card, index) => {
-        const el = document.createElement("div");
-        el.className = "tarot-back";
-        el.textContent = "✦";
-        el.title = `Kart #${index + 1}`;
-        el.addEventListener("click", () => pickCard(index, el));
-        deckGrid.appendChild(el);
-      });
-    }
+                // ### ve # Başlıkları temizle
+                if (line.startsWith('###') || line.startsWith('##') || line.startsWith('#')) {
+                    const titleText = line.replace(/^[#\s*]+/, '').replace(/[*#]+$/, '').trim();
+                    if (titleText.toLowerCase().includes('genel') || titleText.toLowerCase().includes('özet') || titleText.toLowerCase().includes('sonuç')) {
+                        if (inGeneralInterpretation) html += '</div>';
+                        inGeneralInterpretation = true;
+                        html += `<div class="general-interpretation"><h3 class="general-title">✦ ${titleText}</h3>`;
+                    } else {
+                        if (inGeneralInterpretation) { html += '</div>'; inGeneralInterpretation = false; }
+                        html += `<h3 class="interpretation-section-title">${titleText}</h3>`;
+                    }
+                    continue;
+                }
 
-    function pickCard(index, cardEl) {
-      if (selectedCards.length >= MAX_CARDS || cardEl.classList.contains("picked")) return;
-      cardEl.classList.add("picked");
-      const reversed = Math.random() < 0.35;
-      const cardData = { ...shuffledDeck[index], reversed };
-      selectedCards.push(cardData);
+                // **1. Kart: ...** veya **Kart X:** satırları
+                if (line.startsWith('**') && (line.includes('Kart:') || line.includes('Kart '))) {
+                    if (inGeneralInterpretation) { html += '</div>'; inGeneralInterpretation = false; }
+                    const headerText = line.replace(/\*\*/g, '').trim();
+                    html += `<div class="card-entry"><div class="card-entry-header">${headerText}</div>`;
+                    continue;
+                }
 
-      const revEl = document.createElement("div");
-      revEl.className = `revealed-card ${reversed ? "reversed" : ""}`;
-      revEl.innerHTML = `
-        <div class="card-num">${selectedCards.length}. Kart</div>
-        <div class="card-symbol">${cardData.symbol}</div>
-        <div class="card-name">${cardData.name}</div>
-        <div class="card-dir">${reversed ? "Ters" : "Düz"}</div>
-      `;
-      selectedTray.appendChild(revEl);
-      updateUI();
-    }
+                // Normal paragraf ve içindeki ** kalın yazıları zarifçe temizle
+                let processedLine = line
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
+                    .replace(/^[-\s*•]+/, '') // Satır başı tire veya yıldız listelerini temizle
+                    .trim();
 
-    function updateUI() {
-      pickCounter.textContent = `Seçilen: ${selectedCards.length} / ${MAX_CARDS}`;
-      interpretBtn.disabled = selectedCards.length === 0;
-    }
+                if (processedLine) {
+                    if (inGeneralInterpretation) {
+                        html += `<p class="general-text">${processedLine}</p>`;
+                    } else {
+                        html += `<p class="card-entry-text">${processedLine}</p>`;
+                    }
+                }
+            }
 
-    interpretBtn.addEventListener("click", async () => {
-      if (selectedCards.length === 0) return;
-      interpretBtn.disabled = true;
-      stepResult.classList.remove("hidden");
-      loadingIndicator.classList.remove("hidden");
-      errorBox.classList.add("hidden");
-      readingContent.textContent = "";
-      stepResult.scrollIntoView({ behavior: "smooth" });
+            if (inGeneralInterpretation) html += '</div>';
+            return html;
+        }
 
-      try {
-        const res = await fetch("/api/yorumla", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            question: currentQuestion,
-            cards: selectedCards
-          })
+        interpretBtn.addEventListener('click', async () => {
+            const question = userQuestionInput.value.trim();
+            if (selectedCards.length === 0) return;
+
+            resultBox.style.display = 'block';
+            resetBtn.style.display = 'none';
+            interpretationContent.innerHTML = `
+                <div class="loading-text">
+                    Kartların enerjisi okunuyor, lütfen bekleyin...
+                    <br><br>
+                    <span class="pulse-loader"></span>
+                    <span class="pulse-loader"></span>
+                    <span class="pulse-loader"></span>
+                </div>
+            `;
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+
+            try {
+                const response = await fetch('/api/yorumla', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question, cards: selectedCards })
+                });
+
+                const data = await response.json();
+                if (response.ok && data.interpretation) {
+                    interpretationContent.innerHTML = formatTarotText(data.interpretation);
+                    resetBtn.style.display = 'block';
+                } else {
+                    interpretationContent.innerHTML = `<p style="color: #ff6b6b; text-align: center;">Hata: ${data.error || 'Yorum alınamadı.'}</p>`;
+                }
+            } catch (err) {
+                interpretationContent.innerHTML = `<p style="color: #ff6b6b; text-align: center;">Bağlantı hatası: Yorum alınamadı.</p>`;
+            }
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Bir hata oluştu.");
-        readingContent.textContent = data.interpretation;
-      } catch (err) {
-        errorBox.textContent = "Hata: " + err.message;
-        errorBox.classList.remove("hidden");
-      } finally {
-        loadingIndicator.classList.add("hidden");
-        interpretBtn.disabled = false;
-      }
-    });
 
-    resetBtn.addEventListener("click", () => {
-      questionInput.value = "";
-      selectedCards = [];
-      stepResult.classList.add("hidden");
-      stepDeck.classList.add("hidden");
-      stepQuestion.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  </script>
+        resetBtn.addEventListener('click', () => {
+            userQuestionInput.value = '';
+            selectedCards = [];
+            selectionBox.style.display = 'none';
+            resultBox.style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 </body>
 </html>
