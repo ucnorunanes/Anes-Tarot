@@ -414,7 +414,20 @@
             "Tılsımlar Ası", "Tılsımlar İkilisi", "Tılsımlar Üçlüsü", "Tılsımlar Dörtlüsü", "Tılsımlar Beşlisi", "Tılsımlar Altılısı", "Tılsımlar Yedilisi", "Tılsımlar Sekizlisi", "Tılsımlar Dokuzlusu", "Tılsımlar Onlusu", "Tılsımlar Prensi", "Tılsımlar Şövalyesi", "Tılsımlar Kraliçesi", "Tılsımlar Kralı"
         ];
 
+                let shuffledDeck = [];
         let selectedCards = [];
+
+        // Gerçek deste karıştırma (Fisher-Yates)
+        function shuffleDeck() {
+            shuffledDeck = [...cardNames];
+            for (let i = shuffledDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffledDeck[i], shuffledDeck[j]] = [shuffledDeck[j], shuffledDeck[i]];
+            }
+        }
+
+        // Sayfa her açıldığında veya yenilendiğinde desteyi karıştır
+        shuffleDeck();
 
         const shuffleBtn = document.getElementById('shuffleBtn');
         const selectionBox = document.getElementById('selectionBox');
@@ -431,6 +444,7 @@
                 alert("Lütfen önce bir soru yazın!");
                 return;
             }
+            shuffleDeck(); // Butona her basıldığında tekrar karıştır
             selectedCards = [];
             cardsGrid.innerHTML = '';
             interpretBtn.style.display = 'none';
@@ -469,13 +483,16 @@
                 const reversed = Math.random() < 0.25; // %25 ters gelme şansı
                 selectedCards.push({
                     index: index,
-                    name: cardNames[index],
+                    name: shuffledDeck[index],
                     reversed: reversed
                 });
                 element.classList.add('selected');
             }
             updateSelectionStatus();
+
         }
+
+            
 
         function updateSelectionStatus() {
             selectionStatus.textContent = `Seçilen: ${selectedCards.length} / 7`;
