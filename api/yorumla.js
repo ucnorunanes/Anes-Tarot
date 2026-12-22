@@ -11,7 +11,7 @@ export default async function handler(req, res) {
   try {
     const { question, cards } = req.body;
     const cardList = cards
-      .map((c, i) => `${i + 1}. Kart: ${c.name} (${c.reversed ? 'Ters' : 'Düz'})`)
+      .map((c, i) => `${i + 1}. Kart: ${c.name}`)
       .join('\n');
 
     const prompt = `Sen deneyimli, içgörülü ve samimi bir Tarot yorumcususun.
@@ -21,7 +21,7 @@ Kullanıcının sorusu: "${question}"
 ${cardList}
 
 Lütfen bu açılımı Türkçe olarak yorumla:
-1. Her bir kart için (düz veya ters gelmesine dikkat ederek) o kartın bu sorudaki anlamını ve enerjisini kısaca açıkla. Başlık olarak doğrudan "1. Kart: Kart Adı (Düz/Ters)" şeklinde yaz.
+1. Her bir kart için o kartın bu sorudaki anlamını ve enerjisini kısaca açıkla. Başlık olarak doğrudan "1. Kart: Kart Adı" şeklinde yaz.
 2. Ardından tüm kartları bir bütün olarak birleştirip "Genel Yorum: Önümüzdeki Dönem Sana Ne Fısıldıyor?" başlığı altında soruya net, yol gösterici ve derin bir yorum yap.
 NOT: Yanıtında kesinlikle #, ##, ###, veya yıldız işaretleri (**, *) kullanma. Doğrudan temiz metin halinde yaz. Önemli vurguları cümle akışıyla doğal yap.`;
 
